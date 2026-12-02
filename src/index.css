@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+/* Relative path: geist's package "exports" does not expose its font files */
+@font-face {
+  font-family: "Geist Brand";
+  src: url("../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Dark theme is a .dark class on the page root, not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* body and headings */
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  /* name and role */
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  /* intro line */
+  --font-brand: "Geist Brand", ui-sans-serif, system-ui, sans-serif;
+}

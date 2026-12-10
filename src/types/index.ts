@@ -7,6 +7,8 @@ export type Project = {
   name: string
   description: string
   href?: string
+  /** Shown on the sleeve and the disc label */
+  year?: string
 }
 
 export type Link = {

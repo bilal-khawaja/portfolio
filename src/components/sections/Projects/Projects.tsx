@@ -1,28 +1,19 @@
+import RecordWheel from '@/components/ui/RecordWheel'
 import { projects } from '@/data/projects'
 
 function Projects() {
   return (
-    <section
-      id="projects"
-      className="mx-auto flex min-h-svh w-full max-w-3xl flex-col justify-center px-6 py-12"
-    >
-      <h2 className="mb-8 text-sm text-neutral-500">Projects</h2>
-      <ul className="divide-y divide-neutral-200 dark:divide-neutral-800">
-        {projects.map((project) => (
-          <li key={project.name} className="py-5">
-            <h3 className="text-xl font-medium">
-              {project.href ? (
-                <a href={project.href} className="hover:underline">
-                  {project.name}
-                </a>
-              ) : (
-                project.name
-              )}
-            </h3>
-            <p className="mt-1 text-neutral-600 dark:text-neutral-400">{project.description}</p>
-          </li>
-        ))}
-      </ul>
+    <section id="projects" className="w-full overflow-x-clip">
+      <div className="mx-auto flex min-h-svh w-full max-w-7xl flex-col justify-center px-6 py-24 sm:px-12">
+        <h2 className="font-display text-5xl tracking-tight sm:text-6xl">Projects</h2>
+        <p className="mt-2 font-display text-xl text-neutral-500 italic dark:text-neutral-400">
+          Selected releases
+        </p>
+
+        <div className="mt-14">
+          <RecordWheel projects={projects} />
+        </div>
+      </div>
     </section>
   )
 }

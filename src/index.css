@@ -23,3 +23,254 @@
   /* intro line */
   --font-brand: "Geist Brand", ui-sans-serif, system-ui, sans-serif;
 }
+
+/* ── Record ring (Projects) ────────────────────────────────────────── */
+
+.record-wheel {
+  /* Sleeve edge */
+  --size: 13rem;
+  /* Disc travel out of the sleeve, as a share of the disc's own width */
+  --roll: 52%;
+  --ease-roll: cubic-bezier(0.22, 0.9, 0.28, 1.06);
+}
+
+@media (min-width: 640px) {
+  .record-wheel {
+    --size: 16rem;
+  }
+}
+
+.record-wheel__stage {
+  position: relative;
+  height: calc(var(--size) * 1.35);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.record-wheel__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.record-wheel__stage:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 8px;
+  border-radius: 8px;
+}
+
+/* Records are placed by RecordWheel.tsx, which sets each one's transform, opacity
+   and z-index every frame while the ring moves */
+.record-wheel__track {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  perspective-origin: 50% 35%;
+}
+
+.record-wheel__item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+
+.record-wheel__item.is-active {
+  cursor: inherit;
+}
+
+/* ── Record ── */
+
+.record {
+  position: relative;
+  /* Centre the sleeve on its point on the ring */
+  transform: translate(calc(var(--size) / -2), calc(var(--size) / -2));
+  filter: saturate(0.75);
+  transition: filter 400ms ease;
+}
+
+.record.is-active {
+  filter: none;
+}
+
+.record__link {
+  display: block;
+  width: var(--size);
+  border-radius: 3px;
+  outline: none;
+  -webkit-user-drag: none;
+}
+
+.record__link:focus-visible .record__sleeve {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.record__sleeve {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--size);
+  height: var(--size);
+  padding: calc(var(--size) * 0.07);
+  overflow: hidden;
+  border-radius: 3px;
+  color: var(--sleeve-ink);
+  background: linear-gradient(135deg, var(--sleeve-from), var(--sleeve-to));
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 10px 24px -10px rgb(0 0 0 / 0.35);
+  transition:
+    transform 500ms var(--ease-roll),
+    box-shadow 500ms ease;
+}
+
+.is-active .record__sleeve {
+  transform: translateY(-4px);
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.12),
+    0 22px 40px -14px rgb(0 0 0 / 0.45);
+}
+
+/* Ring worn into the sleeve by the disc inside */
+.record__sleeve::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1.5px solid rgb(0 0 0 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  pointer-events: none;
+}
+
+/* Paper grain */
+.record__sleeve::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.record__title {
+  position: relative;
+  z-index: 1;
+  font-size: calc(var(--size) * 0.17);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+/* Disc: translates only, so the static sheen on ::after stays lit from one side */
+.record__disc {
+  position: absolute;
+  top: calc(var(--size) * 0.03);
+  left: calc(var(--size) * 0.03);
+  width: calc(var(--size) * 0.94);
+  height: calc(var(--size) * 0.94);
+  border-radius: 50%;
+  transform: translateX(0);
+  transition: transform 900ms var(--ease-roll);
+}
+
+.is-active .record__disc {
+  transform: translateX(var(--roll));
+}
+
+.record__disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    transparent 0 8%,
+    rgb(255 255 255 / 0.14) 13%,
+    transparent 20% 52%,
+    rgb(255 255 255 / 0.09) 60%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+/* Spinner: turns with the ring, set by RecordWheel.tsx */
+.record__spinner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    /* lead-in and run-out bands */
+    radial-gradient(circle, transparent 0 46.5%, rgb(255 255 255 / 0.05) 47%, transparent 47.5%),
+    radial-gradient(circle, transparent 0 34%, rgb(0 0 0 / 0.6) 34.5% 36%, transparent 36.5%),
+    repeating-radial-gradient(circle, #141414 0 1.5px, #1d1d1d 2px, #121212 3px);
+  box-shadow:
+    inset 0 0 0 2px #262626,
+    0 8px 20px -6px rgb(0 0 0 / 0.5);
+  will-change: transform;
+}
+
+/* The full turn as the disc rolls out of the sleeve, so the label lands upright */
+.record__roll {
+  position: absolute;
+  inset: 0;
+  transition: transform 900ms var(--ease-roll);
+}
+
+.is-active .record__roll {
+  transform: rotate(360deg);
+}
+
+.record__label {
+  position: absolute;
+  inset: 32%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10%;
+  border-radius: 50%;
+  text-align: center;
+  color: var(--label-ink);
+  background: var(--label);
+}
+
+/* Spindle hole */
+.record__label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #0f0f0f;
+}
+
+/* No rolling or turning: records cross-fade, the active disc fades in already out */
+@media (prefers-reduced-motion: reduce) {
+  .record__sleeve,
+  .record__disc,
+  .record__roll {
+    transition: opacity 250ms ease;
+  }
+
+  .record__disc {
+    transform: translateX(var(--roll));
+    opacity: 0;
+  }
+
+  .is-active .record__disc {
+    opacity: 1;
+  }
+
+  .record__roll,
+  .is-active .record__roll {
+    transform: none;
+  }
+}

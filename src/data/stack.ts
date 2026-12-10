@@ -1,7 +1,7 @@
 import type { StackGroup } from '@/types'
 
 export const stack: StackGroup[] = [
-  { label: 'Languages', items: ['Python', 'JavaScript', 'TypeScript', 'SQL'] },
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL'] },
   {
     label: 'Frameworks',
     items: [
@@ -13,6 +13,6 @@ export const stack: StackGroup[] = [
       'Electron',
     ],
   },
-  { label: 'Databases & Caching', items: ['PostgreSQL', 'Redis', 'Neo4j', 'Qdrant'] },
-  { label: 'Tools & Platforms', items: ['Git/GitHub', 'Docker', 'n8n', 'DigitalOcean'] },
+  { label: 'Databases & Caching', items: ['Qdrant', 'Redis', 'Neo4j', 'PostgreSQL'] },
+  { label: 'Tools & Platforms', items: ['n8n', 'Docker', 'Git/GitHub', 'DigitalOcean'] },
 ]

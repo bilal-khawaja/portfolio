@@ -1,0 +1,63 @@
+import type { CSSProperties } from 'react'
+import type { Project } from '@/types'
+import type { RecordPalette } from './palettes'
+
+type RecordCoverProps = {
+  project: Project
+  index: number
+  palette: RecordPalette
+  /** The active record's disc is rolled out of its sleeve */
+  active?: boolean
+}
+
+function RecordCover({ project, index, palette, active = false }: RecordCoverProps) {
+  const number = `No. ${String(index + 1).padStart(2, '0')}`
+  const style = {
+    '--sleeve-from': palette.from,
+    '--sleeve-to': palette.to,
+    '--sleeve-ink': palette.ink,
+    '--label': palette.label,
+    '--label-ink': palette.labelInk,
+  } as CSSProperties
+
+  const sleeve = (
+    <div className="record__sleeve">
+      <div className="flex items-start justify-between font-sans text-[0.65rem] tracking-[0.2em] uppercase opacity-80">
+        <span>{number}</span>
+        {project.year && <span>{project.year}</span>}
+      </div>
+      <h3 className="record__title font-display">{project.name}</h3>
+    </div>
+  )
+
+  return (
+    <div className={`record ${active ? 'is-active' : ''}`} style={style}>
+      {/* Disc sits behind the sleeve and rolls out of it when the record is active */}
+      <div className="record__disc" aria-hidden="true">
+        {/* Roll: the extra turn as the disc slides out (CSS). Spinner: turns with the ring (JS) */}
+        <div className="record__roll">
+          <div className="record__spinner">
+            <div className="record__label">
+              <span className="font-display text-[0.8rem] leading-none italic">{project.name}</span>
+              {project.year && (
+                <span className="mt-1 font-sans text-[0.45rem] tracking-[0.2em] uppercase">
+                  {project.year}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {project.href && active ? (
+        <a href={project.href} className="record__link" aria-label={`Open ${project.name}`}>
+          {sleeve}
+        </a>
+      ) : (
+        sleeve
+      )}
+    </div>
+  )
+}
+
+export default RecordCover

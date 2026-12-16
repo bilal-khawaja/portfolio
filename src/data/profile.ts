@@ -1,15 +1,14 @@
 import type { Link } from '@/types'
 
-// Location and contact links are still placeholders.
 export const profile = {
   name: 'Khawaja Bilal',
-  role: 'Associate Software Engineer',
+  role: 'Backend & GenAI Engineer',
   tagline: 'I build scalable backends and AI systems that hold up under load.',
-  location: 'Your City, Country',
+  location: 'Lahore, Pakistan',
 }
 
 export const contactLinks: Link[] = [
-  { label: 'Email', href: 'mailto:you@example.com' },
-  { label: 'GitHub', href: 'https://github.com/your-username' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-username' },
+  { label: 'Email', href: 'mailto:khawajab302@gmail.com' },
+  { label: 'GitHub', href: 'https://github.com/bilal-khawaja' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bilal-khawaja-700ab33aa/' },
 ]

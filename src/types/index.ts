@@ -9,6 +9,10 @@ export type Project = {
   href?: string
   /** Shown on the sleeve and the disc label */
   year?: string
+  /** Square image for the sleeve, replaces the printed title */
+  cover?: string
+  /** Type colour over the cover, white unless set */
+  coverInk?: string
 }
 
 export type Link = {

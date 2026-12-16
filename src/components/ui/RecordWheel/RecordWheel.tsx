@@ -184,7 +184,8 @@ function RecordWheel({ projects }: RecordWheelProps) {
   }, [kick, snapTo, step])
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return
+    // A second finger or a resting palm must not take over a drag, or nothing would snap it
+    if (e.button !== 0 || drag.current?.moved) return
     drag.current = {
       pointerId: e.pointerId,
       startX: e.clientX,
@@ -199,6 +200,8 @@ function RecordWheel({ projects }: RecordWheelProps) {
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current
     if (!d || d.pointerId !== e.pointerId) return
+    // Button let go where we never heard about it: finish the drag rather than follow a hover
+    if (e.pointerType === 'mouse' && e.buttons === 0) return endDrag(e)
     const dx = e.clientX - d.startX
     if (!d.moved) {
       if (Math.abs(dx) < DRAG_SLOP) return

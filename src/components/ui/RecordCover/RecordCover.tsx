@@ -16,17 +16,18 @@ function RecordCover({ project, index, palette, active = false }: RecordCoverPro
     '--sleeve-from': palette.from,
     '--sleeve-to': palette.to,
     '--sleeve-ink': palette.ink,
-    '--label': palette.label,
-    '--label-ink': palette.labelInk,
   } as CSSProperties
 
   const sleeve = (
-    <div className="record__sleeve">
-      <div className="flex items-start justify-between font-sans text-[0.65rem] tracking-[0.2em] uppercase opacity-80">
+    <div className={`record__sleeve ${project.cover ? 'record__sleeve--cover' : ''}`} style={{ color: project.coverInk }}>
+      {project.cover && (
+        <img src={project.cover} alt="" className="record__cover" draggable={false} />
+      )}
+      <div className="relative flex items-start justify-between font-sans text-[0.65rem] tracking-[0.2em] uppercase opacity-80">
         <span>{number}</span>
         {project.year && <span>{project.year}</span>}
       </div>
-      <h3 className="record__title font-display">{project.name}</h3>
+      <h3 className={project.cover ? 'sr-only' : 'record__title font-display'}>{project.name}</h3>
     </div>
   )
 

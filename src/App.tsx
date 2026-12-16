@@ -15,7 +15,7 @@ function App() {
         <Stack />
         <Projects />
       </main>
-      <Footer />
+      <Footer theme={theme} />
     </ScrollArea>
   )
 }

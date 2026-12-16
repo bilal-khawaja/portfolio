@@ -136,6 +136,21 @@
     0 22px 40px -14px rgb(0 0 0 / 0.45);
 }
 
+/* Sleeve printed with an image: black behind it while it loads, white type on top */
+.record__sleeve--cover {
+  color: #fff;
+  background: #000;
+}
+
+.record__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
 /* Ring worn into the sleeve by the disc inside */
 .record__sleeve::before {
   content: "";
@@ -235,8 +250,8 @@
   padding: 0 10%;
   border-radius: 50%;
   text-align: center;
-  color: var(--label-ink);
-  background: var(--label);
+  color: #111;
+  background: #fff;
 }
 
 /* Spindle hole */
@@ -272,5 +287,27 @@
   .record__roll,
   .is-active .record__roll {
     transform: none;
+  }
+}
+
+/* Torn-off paper in the footer: each band of the sheet runs this, a little out of step.
+   Only transforms move: they are composited, so no band is repainted while it flies */
+.paper-wave {
+  animation: paper-wave 0.7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes paper-wave {
+  from {
+    transform: translate3d(calc(var(--sway) * -1), 0, 0);
+  }
+  to {
+    transform: translate3d(var(--sway), 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-wave {
+    animation: none;
   }
 }

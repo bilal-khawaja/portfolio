@@ -8,7 +8,7 @@ function Stack() {
 
   return (
     <section id="stack" className="w-full">
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-0 px-6 pt-12 pb-24 sm:px-12">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-0 px-6 pt-24 pb-24 sm:px-12">
         {/* Same heading treatment as Projects */}
         {/* Above the globe canvas, which is pulled up underneath it */}
         <div className="relative z-10 w-full">
@@ -24,7 +24,7 @@ function Stack() {
           <ClayGlobe className="size-full" onHover={setActive} />
         </div>
         {/* Pull up into the globe canvas's empty bottom margin */}
-        <div className="-mt-16 w-full lg:-mt-28">
+        <div className="-mt-4 w-full lg:-mt-12">
           <TechStack groups={stack} activeItem={active} />
         </div>
       </div>

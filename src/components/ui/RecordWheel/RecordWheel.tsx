@@ -290,8 +290,8 @@ function RecordWheel({ projects }: RecordWheelProps) {
       </div>
 
       <div className="mt-6 flex flex-col items-center gap-4 text-center">
-        <p className="max-w-md text-neutral-600 dark:text-neutral-400" aria-live="polite">
-          <span className="font-display text-2xl text-neutral-900 italic dark:text-neutral-100">
+        <p className="max-w-md text-[clamp(0.8rem,1.5vw,1rem)] text-neutral-600 dark:text-neutral-400" aria-live="polite">
+          <span className="font-display text-[clamp(1.2rem,2.2vw,1.5rem)] text-neutral-900 italic dark:text-neutral-100">
             {current.name}
           </span>
           <br />

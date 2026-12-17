@@ -9,9 +9,10 @@ type TechStackProps = {
 function TechStack({ groups, activeItem }: TechStackProps) {
   const half = Math.ceil(groups.length / 2)
 
-  // Groups wrap on narrow screens, since each one is as wide as its columns of items
+  // The groups stay in one row at every width: below lg the type, and the gaps (in em), shrink
+  // with the screen so the row keeps its desktop proportions
   return (
-    <dl className="flex w-full flex-wrap gap-x-10 gap-y-8 text-xs lg:flex-nowrap lg:justify-between">
+    <dl className="flex w-full flex-nowrap justify-between gap-x-[3.3em] text-[length:min(0.75rem,1.6vw)] lg:text-xs">
       {groups.map((group, i) => (
         <div
           key={group.label}
@@ -26,7 +27,7 @@ function TechStack({ groups, activeItem }: TechStackProps) {
             {group.label}
           </dt>
           {/* Two items per column, filling down then across: 1 and 2 stacked, 3 and 4 beside them, and so on */}
-          <dd className="mt-3 grid w-max grid-flow-col grid-rows-2 gap-x-4 gap-y-1 text-neutral-900 dark:text-neutral-100">
+          <dd className="mt-[1em] grid w-max grid-flow-col grid-rows-2 gap-x-[1.33em] gap-y-[0.33em] text-neutral-900 dark:text-neutral-100">
             {group.items.map((item) => (
               <span
                 key={item}

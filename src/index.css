@@ -27,17 +27,11 @@
 /* ── Record ring (Projects) ────────────────────────────────────────── */
 
 .record-wheel {
-  /* Sleeve edge */
-  --size: 13rem;
+  /* Sleeve edge: shrinks with the screen so the whole ring fits, full size from about 1000px */
+  --size: clamp(6rem, 26vw, 16rem);
   /* Disc travel out of the sleeve, as a share of the disc's own width */
   --roll: 52%;
   --ease-roll: cubic-bezier(0.22, 0.9, 0.28, 1.06);
-}
-
-@media (min-width: 640px) {
-  .record-wheel {
-    --size: 16rem;
-  }
 }
 
 .record-wheel__stage {
@@ -73,6 +67,9 @@
   position: absolute;
   left: 50%;
   top: 50%;
+  /* Turn about the point the sleeve is centred on, not the middle of the item box (which sits
+     half a sleeve to the right of it and skews the side records) */
+  transform-origin: 0 0;
   will-change: transform, opacity;
   cursor: pointer;
 }

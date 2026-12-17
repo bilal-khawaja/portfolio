@@ -8,17 +8,17 @@ function Stack() {
 
   return (
     <section id="stack" className="w-full">
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-0 px-6 pt-24 pb-24 sm:px-12">
-        {/* Same heading treatment as Projects */}
-        {/* Above the globe canvas, which is pulled up underneath it */}
-        <div className="relative z-10 w-full">
-          <h2 className="font-display text-5xl tracking-tight sm:text-6xl">My Stack</h2>
-          <p className="mt-2 font-display text-xl text-neutral-500 italic dark:text-neutral-400">
-            What I build with
-          </p>
-        </div>
+      {/* Same heading treatment as Projects, on the same left edge as the hero. Above the globe
+          canvas, which is pulled up underneath it */}
+      <div className="relative z-10 w-full px-6 pt-[4.5rem] sm:px-12">
+        <h2 className="font-display text-[clamp(1.75rem,5vw,3.75rem)] tracking-tight">My Stack</h2>
+        <p className="mt-2 font-display text-[clamp(0.95rem,1.6vw,1.25rem)] text-neutral-500 italic dark:text-neutral-400">
+          What I build with
+        </p>
+      </div>
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-0 px-6 pb-24 sm:px-12">
         {/* Pull up into the globe canvas's empty top margin */}
-        <div className="relative -mt-10 aspect-square w-full max-w-md sm:-mt-16">
+        <div className="relative -mt-7 aspect-square w-[70%] max-w-md sm:-mt-16 sm:w-full">
           {/* Soft contact shadow under the sphere: light mode only */}
           <div className="pointer-events-none absolute bottom-[7%] left-1/2 h-5 w-1/2 -translate-x-1/2 rounded-full bg-black/50 blur-lg dark:hidden" />
           <ClayGlobe className="size-full" onHover={setActive} />

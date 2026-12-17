@@ -23,7 +23,7 @@ function RecordCover({ project, index, palette, active = false }: RecordCoverPro
       {project.cover && (
         <img src={project.cover} alt="" className="record__cover" draggable={false} />
       )}
-      <div className="relative flex items-start justify-between font-sans text-[0.65rem] tracking-[0.2em] uppercase opacity-80">
+      <div className="relative flex items-start justify-between font-sans text-[length:calc(var(--size)*0.0406)] tracking-[0.2em] uppercase opacity-80">
         <span>{number}</span>
         {project.year && <span>{project.year}</span>}
       </div>
@@ -39,9 +39,9 @@ function RecordCover({ project, index, palette, active = false }: RecordCoverPro
         <div className="record__roll">
           <div className="record__spinner">
             <div className="record__label">
-              <span className="font-display text-[0.8rem] leading-none italic">{project.name}</span>
+              <span className="font-display text-[length:calc(var(--size)*0.05)] leading-none italic">{project.name}</span>
               {project.year && (
-                <span className="mt-1 font-sans text-[0.45rem] tracking-[0.2em] uppercase">
+                <span className="mt-1 font-sans text-[length:calc(var(--size)*0.028)] tracking-[0.2em] uppercase">
                   {project.year}
                 </span>
               )}

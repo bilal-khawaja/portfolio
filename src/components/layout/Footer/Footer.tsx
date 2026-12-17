@@ -20,7 +20,7 @@ const icons: Record<string, string> = {
 
 function Footer({ theme }: FooterProps) {
   return (
-    <footer className="relative h-svh min-h-[36rem] w-full overflow-hidden text-sm">
+    <footer className="relative h-[75dvh] min-h-[32rem] w-full overflow-hidden text-sm sm:h-dvh sm:min-h-[36rem]">
       {/* A still of the hero's meadow, seen through fluted glass */}
       {/* Night glints are dimmer and blue: white ones on a dark picture read as hard stripes */}
       <FlutedGlass
@@ -35,6 +35,12 @@ function Footer({ theme }: FooterProps) {
         highlights={theme === 'dark' ? 0.25 : 0.45}
         blur={0.3}
         edges={0}
+      />
+
+      {/* Fades in from the page colour so the glass does not start on a hard edge */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-52 [--page:243_234_217] sm:h-72 dark:[--page:10_10_10]"
+        style={{ backgroundImage: "linear-gradient(to bottom,rgb(var(--page)) 0%,rgb(var(--page)/0.95) 10%,rgb(var(--page)/0.82) 24%,rgb(var(--page)/0.6) 42%,rgb(var(--page)/0.36) 60%,rgb(var(--page)/0.16) 78%,rgb(var(--page)/0.05) 92%,rgb(var(--page)/0) 100%)" }}
       />
 
       <div className="pointer-events-none absolute inset-0">

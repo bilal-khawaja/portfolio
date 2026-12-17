@@ -49,7 +49,7 @@ export type ReceiptPrinterProps = {
 /** One design unit. The stage is 440 units wide and as tall as its parent. */
 const u = (n: number) => `calc(var(--u) * ${n})`;
 const W = 560;
-const PRINTER_TOP = 220;
+const PRINTER_TOP = 290;
 const SLOT_Y = PRINTER_TOP + 190; // where the paper comes out
 const PAPER_W = 360;
 const PAPER_X = (W - PAPER_W) / 2;
@@ -255,7 +255,7 @@ export function ReceiptPrinter({
         )}
         style={
           {
-            "--u": "min((100vw - 24px) / 560, 100svh / 1200)",
+            "--u": "min((100vw - 24px) * 0.75 / 560, 100svh / 1200)",
           } as CSSProperties
         }
       >
@@ -511,7 +511,7 @@ export function ReceiptPrinter({
             aria-live="polite"
             initial={{ opacity: 0, y: 4, filter: "blur(4px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            className="absolute inset-x-0 text-center font-medium whitespace-nowrap text-[#f8f5ec] drop-shadow-[0_1px_6px_rgb(0_0_0/0.8)]"
+            className="absolute inset-x-0 text-center font-medium whitespace-nowrap text-[#f8f5ec] drop-shadow-[0_1px_3px_rgb(0_0_0/0.55)] drop-shadow-[0_2px_10px_rgb(0_0_0/0.6)]"
             style={{ top: u(PRINTER_TOP - 62), fontSize: u(24) }}
           >
             {hint}

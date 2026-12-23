@@ -16,15 +16,15 @@ function Stack() {
           What I build with
         </p>
       </div>
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-0 px-6 pb-24 sm:px-12">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-0 px-6 pb-24 max-sm:pb-10 sm:px-12">
         {/* Pull up into the globe canvas's empty top margin */}
-        <div className="relative -mt-7 aspect-square w-[70%] max-w-md sm:-mt-16 sm:w-full">
+        <div className="relative -mt-7 aspect-square max-sm:mt-6 w-[70%] max-w-md sm:-mt-16 sm:w-full">
           {/* Soft contact shadow under the sphere: light mode only */}
           <div className="pointer-events-none absolute bottom-[7%] left-1/2 h-5 w-1/2 -translate-x-1/2 rounded-full bg-black/50 blur-lg dark:hidden" />
           <ClayGlobe className="size-full" onHover={setActive} />
         </div>
         {/* Pull up into the globe canvas's empty bottom margin */}
-        <div className="-mt-4 w-full lg:-mt-12">
+        <div className="-mt-4 w-full max-sm:mt-6 lg:-mt-12">
           <TechStack groups={stack} activeItem={active} />
         </div>
       </div>

@@ -308,3 +308,149 @@
     animation: none;
   }
 }
+
+/* ── Telly (project demos) ─────────────────────────────────────────── */
+
+.telly {
+  position: relative;
+  width: min(100%, 25rem);
+  margin-inline: auto;
+}
+
+.telly__stage {
+  aspect-ratio: 1 / 0.98;
+  /* A double tap enlarges the demo, not the page */
+  touch-action: manipulation;
+}
+
+/* Only there to be copied to the tube, and to be shown large */
+.telly__video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.telly__video.is-zoomed {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  /* As big as fits, keeping the video's shape: no bars, so the rounded corners are the picture's own */
+  width: min(92vw, 60rem, 80vh * var(--shape));
+  height: auto;
+  aspect-ratio: var(--shape);
+  margin: auto;
+  border-radius: 1.25rem;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.telly__backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: rgb(10 8 6 / 0.8);
+  cursor: zoom-out;
+}
+
+.telly__video.is-plain {
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Visually hidden on wide screens, where the model's own controls are big enough.
+   A keyboard user tabbing in gets to see them */
+.telly__controls:not(.is-plain, :focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.telly__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+/* A key named in the instructions, the same clay as the buttons */
+.keycap {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  font-family: inherit;
+  font-weight: 700;
+  color: #4a3a34;
+  background: #f1e6d4;
+  box-shadow:
+    inset 2px 3px 5px rgb(255 248 232 / 0.85),
+    inset -2px -4px 6px rgb(92 66 44 / 0.25),
+    0 3px 0 #c4b397;
+}
+
+/* A pinch of clay */
+.telly__button {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a3a34;
+  background: #f1e6d4;
+  box-shadow:
+    inset 2px 3px 5px rgb(255 248 232 / 0.85),
+    inset -2px -4px 6px rgb(92 66 44 / 0.25),
+    0 4px 0 #c4b397;
+  cursor: pointer;
+}
+
+.telly__button:active,
+.telly__button[aria-pressed="true"] {
+  transform: translateY(3px);
+  background: #e6d6ba;
+  box-shadow:
+    inset 2px 3px 6px rgb(92 66 44 / 0.3),
+    0 1px 0 #c4b397;
+}
+
+.telly__button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.telly__button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 40rem) {
+  .telly__controls:not(.is-plain, :focus-within) {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  #demos .keycap {
+    width: 1.75rem;
+    height: 1.35rem;
+    font-size: 0.6rem;
+  }
+}

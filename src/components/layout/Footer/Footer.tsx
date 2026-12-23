@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { siGithub, siGmail } from 'simple-icons'
 import { FlutedGlass } from '@/components/ui/fluted-glass'
 import ReceiptPrinter from '@/components/ui/ReceiptPrinter'
@@ -16,6 +17,46 @@ const icons: Record<string, string> = {
   Email: siGmail.path,
   GitHub: siGithub.path,
   LinkedIn: linkedinPath,
+}
+
+const iconClass = 'pointer-events-auto block cursor-pointer p-1 transition-transform hover:-translate-y-0.5'
+
+function Icon({ label }: { label: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
+      <path d={icons[label]} />
+    </svg>
+  )
+}
+
+/** Copies the address instead of opening a mail app, and says so for a moment */
+function CopyEmail({ label, href }: { label: string; href: string }) {
+  const [copied, setCopied] = useState(false)
+  const address = href.replace('mailto:', '')
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopied(false), 2000)
+    return () => window.clearTimeout(timer)
+  }, [copied])
+
+  const copy = () =>
+    // Where the clipboard is not allowed, fall back to writing the mail
+    Promise.resolve()
+      .then(() => navigator.clipboard.writeText(address))
+      .then(() => setCopied(true))
+      .catch(() => window.location.assign(href))
+
+  return (
+    <div className="relative">
+      <button type="button" onClick={copy} aria-label={`Copy ${label.toLowerCase()} address`} title={`Copy ${address}`} className={iconClass}>
+        <Icon label={label} />
+      </button>
+      <span role="status" className="absolute bottom-full left-1/2 -translate-x-1/2 text-xs whitespace-nowrap">
+        {copied && 'Email copied'}
+      </span>
+    </div>
+  )
 }
 
 function Footer({ theme }: FooterProps) {
@@ -57,16 +98,13 @@ function Footer({ theme }: FooterProps) {
         <ul className="mt-4 flex flex-wrap justify-center gap-6">
           {contactLinks.map((link) => (
             <li key={link.label}>
-              <a
-                href={link.href}
-                aria-label={link.label}
-                title={link.label}
-                className="pointer-events-auto block p-1 transition-transform hover:-translate-y-0.5"
-              >
-                <svg viewBox="0 0 24 24" className="size-5 fill-current" aria-hidden="true">
-                  <path d={icons[link.label]} />
-                </svg>
-              </a>
+              {link.href.startsWith('mailto:') ? (
+                <CopyEmail {...link} />
+              ) : (
+                <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label} className={iconClass}>
+                  <Icon label={link.label} />
+                </a>
+              )}
             </li>
           ))}
         </ul>

@@ -32,10 +32,11 @@ function Header({ theme, onToggleTheme }: HeaderProps) {
         <MeadowBlush {...scene} />
       </div>
 
-      {/* Eased fade into the page colour below: many stops, so it has no visible start or end */}
+      {/* Fade into the page colour, eased at both ends. It is solid for the last stretch, so the
+          meadow is gone well before the header's edge and leaves no line there */}
       <div
-        className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-32 [--page:243_234_217] sm:h-44 dark:[--page:10_10_10]"
-        style={{ backgroundImage: "linear-gradient(to top,rgb(var(--page)) 0%,rgb(var(--page)) 5%,rgb(var(--page)/0.94) 12%,rgb(var(--page)/0.82) 24%,rgb(var(--page)/0.6) 42%,rgb(var(--page)/0.36) 60%,rgb(var(--page)/0.16) 78%,rgb(var(--page)/0.05) 92%,rgb(var(--page)/0) 100%)" }}
+        className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-28 [--page:243_234_217] sm:h-44 dark:[--page:10_10_10]"
+        style={{ backgroundImage: "linear-gradient(to top,rgb(var(--page)) 0%,rgb(var(--page)) 8%,rgb(var(--page)/0.99) 17.2%,rgb(var(--page)/0.94) 26.4%,rgb(var(--page)/0.83) 35.6%,rgb(var(--page)/0.66) 44.8%,rgb(var(--page)/0.47) 54%,rgb(var(--page)/0.29) 63.2%,rgb(var(--page)/0.15) 72.4%,rgb(var(--page)/0.06) 81.6%,rgb(var(--page)/0.01) 90.8%,rgb(var(--page)/0) 100%)" }}
       />
 
       {/* pointer-events-none lets the meadow underneath keep reacting to the pointer */}
@@ -56,7 +57,7 @@ function Header({ theme, onToggleTheme }: HeaderProps) {
             </p>
           </div>
           <p
-            className={`max-sm:absolute max-sm:top-[88.5%] max-sm:right-6 max-sm:left-6 font-display text-[clamp(1rem,1.7vw,1.5rem)] leading-snug text-[#f8f5ec] sm:mt-3 sm:max-w-xs sm:text-right sm:text-[#f8f5ec]/85 ${shadow}`}
+            className={`max-sm:absolute max-sm:top-[57%] max-sm:right-6 max-sm:-translate-y-1/2 max-sm:text-right max-sm:w-[13em] max-sm:text-balance font-display text-[clamp(1rem,1.7vw,1.5rem)] leading-snug max-sm:text-[3.4vw] text-[#f8f5ec] sm:mt-3 sm:max-w-xs sm:text-right sm:text-[#f8f5ec]/85 ${shadow}`}
           >
             {profile.tagline}
           </p>
@@ -66,7 +67,7 @@ function Header({ theme, onToggleTheme }: HeaderProps) {
       <ThemeToggle
         theme={theme}
         onToggle={onToggleTheme}
-        className={`absolute top-4 right-6 sm:right-12 ${textClass}`}
+        className={`absolute top-4 right-6 text-[#f8f5ec] sm:right-12 ${shadow}`}
       />
     </header>
   )

@@ -13,6 +13,8 @@ export type Project = {
   cover?: string
   /** Type colour over the cover, white unless set */
   coverInk?: string
+  /** Demo video, plays on the telly */
+  demo?: string
 }
 
 export type Link = {

@@ -1,5 +1,6 @@
 import Footer from '@/components/layout/Footer'
 import Header from '@/components/layout/Header'
+import Demos from '@/components/sections/Demos'
 import Projects from '@/components/sections/Projects'
 import Stack from '@/components/sections/Stack'
 import ScrollArea from '@/components/ui/ScrollArea'
@@ -14,6 +15,7 @@ function App() {
       <main>
         <Stack />
         <Projects />
+        <Demos />
       </main>
       <Footer theme={theme} />
     </ScrollArea>

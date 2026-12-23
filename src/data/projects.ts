@@ -4,6 +4,7 @@ export const projects: Project[] = [
   {
     name: 'CodeSentinel',
     cover: '/covers/codesentinel.jpg',
+    demo: '/demos/codesentinel.mp4',
     description:
       'AI code security scanner for GitHub repos and local folders. Maps code into a Neo4j graph, finds vulnerabilities, leaked secrets and risky dependencies, and answers questions about it.',
     year: '2026',
@@ -11,6 +12,7 @@ export const projects: Project[] = [
   {
     name: 'Interview Assistant',
     cover: '/covers/interview-assistant.jpg',
+    demo: '/demos/interview-assistant.mp4',
     description:
       'Desktop app for meetings and interviews with realtime voice AI, a side chatbot with web search and file attachments, and a built-in browser.',
     year: '2026',

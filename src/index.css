@@ -454,3 +454,11 @@
     font-size: 0.6rem;
   }
 }
+
+/* The design is sized to be seen at 80%. Everything set in rem follows this, the same as zooming
+   the browser out, since viewport units stay as they are under either. Phones keep full size */
+@media (min-width: 40rem) {
+  html {
+    font-size: 80%;
+  }
+}

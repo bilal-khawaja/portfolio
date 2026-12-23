@@ -287,19 +287,18 @@ function RecordWheel({ projects }: RecordWheelProps) {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col items-center gap-4 text-center">
+      <div className="mt-6 sm:mt-10 flex flex-col items-center gap-4 text-center">
         {/* Every caption shares one cell and only the current one shows, so the space is always that
             of the longest and nothing below moves as the wheel turns */}
-        <div className="grid max-w-md" aria-live="polite">
+        <div className="grid max-w-xl max-sm:max-w-[18rem]" aria-live="polite">
           {projects.map((project, i) => (
             <p
               key={project.name}
-              className={`[grid-area:1/1] text-balance text-[clamp(0.8rem,1.5vw,1rem)] text-neutral-600 dark:text-neutral-400 ${i === active ? '' : 'invisible'}`}
+              className={`[grid-area:1/1] text-[clamp(0.8rem,1.5vw,1rem)] max-sm:text-[9px] text-neutral-600 dark:text-neutral-400 ${i === active ? '' : 'invisible'}`}
             >
-              <span className="font-display text-[clamp(1.2rem,2.2vw,1.5rem)] text-neutral-900 italic dark:text-neutral-100">
+              <span className="mb-2 block font-display text-[clamp(1.2rem,2.2vw,1.5rem)] text-neutral-900 italic dark:text-neutral-100">
                 {project.name}
               </span>
-              <br />
               {project.description}
               {project.href && (
                 <>

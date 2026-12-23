@@ -50,8 +50,16 @@ function RecordCover({ project, index, palette, active = false }: RecordCoverPro
         </div>
       </div>
 
-      {project.href && active ? (
-        <a href={project.href} target="_blank" rel="noopener noreferrer" className="record__link" aria-label={`Open ${project.name}`}>
+      {/* The link wraps the sleeve whether active or not: adding it only when active would remount
+          the sleeve and make its cover flash. Without href it is inert */}
+      {project.href ? (
+        <a
+          href={active ? project.href : undefined}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="record__link"
+          aria-label={active ? `Open ${project.name}` : undefined}
+        >
           {sleeve}
         </a>
       ) : (

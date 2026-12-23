@@ -61,7 +61,7 @@ function CopyEmail({ label, href }: { label: string; href: string }) {
 
 function Footer({ theme }: FooterProps) {
   return (
-    <footer className="relative h-[75dvh] min-h-[32rem] w-full overflow-hidden text-sm sm:h-dvh sm:min-h-[36rem]">
+    <footer className="relative h-[90dvh] min-h-[32rem] w-full overflow-hidden text-sm sm:h-dvh sm:min-h-[36rem]">
       {/* A still of the hero's meadow, seen through fluted glass */}
       {/* Night glints are dimmer and blue: white ones on a dark picture read as hard stripes */}
       <FlutedGlass

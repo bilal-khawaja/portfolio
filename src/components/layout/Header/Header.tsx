@@ -27,7 +27,7 @@ function Header({ theme, onToggleTheme }: HeaderProps) {
   const shadow = '[text-shadow:0_2px_24px_rgb(0_0_0/0.25)]'
 
   return (
-    <header className="relative h-[78dvh] min-h-[32rem] w-full sm:h-dvh sm:min-h-[36rem]">
+    <header className="relative h-[90dvh] min-h-[32rem] w-full sm:h-dvh sm:min-h-[36rem]">
       <div className="absolute inset-x-0 top-0 bottom-0">
         <MeadowBlush {...scene} />
       </div>
@@ -42,7 +42,7 @@ function Header({ theme, onToggleTheme }: HeaderProps) {
       {/* pointer-events-none lets the meadow underneath keep reacting to the pointer */}
       <div className="pointer-events-none relative flex h-full flex-col">
         <div
-          className={`flex flex-col gap-3 px-6 pt-[57dvh] sm:flex-row sm:items-start sm:justify-between sm:gap-12 sm:px-12 sm:pt-[10svh] ${textClass}`}
+          className={`flex flex-col gap-3 px-6 pt-[66dvh] sm:flex-row sm:items-start sm:justify-between sm:gap-12 sm:px-12 sm:pt-[10svh] ${textClass}`}
         >
           <div>
             <h1

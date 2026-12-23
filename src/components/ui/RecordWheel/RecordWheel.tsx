@@ -249,8 +249,6 @@ function RecordWheel({ projects }: RecordWheelProps) {
     e.preventDefault()
   }
 
-  const current = projects[active]
-
   return (
     <div className="record-wheel">
       <div
@@ -290,21 +288,30 @@ function RecordWheel({ projects }: RecordWheelProps) {
       </div>
 
       <div className="mt-6 flex flex-col items-center gap-4 text-center">
-        <p className="max-w-md text-[clamp(0.8rem,1.5vw,1rem)] text-neutral-600 dark:text-neutral-400" aria-live="polite">
-          <span className="font-display text-[clamp(1.2rem,2.2vw,1.5rem)] text-neutral-900 italic dark:text-neutral-100">
-            {current.name}
-          </span>
-          <br />
-          {current.description}
-          {current.href && (
-            <>
-              {' '}
-              <a href={current.href} className="underline underline-offset-4">
-                Visit
-              </a>
-            </>
-          )}
-        </p>
+        {/* Every caption shares one cell and only the current one shows, so the space is always that
+            of the longest and nothing below moves as the wheel turns */}
+        <div className="grid max-w-md" aria-live="polite">
+          {projects.map((project, i) => (
+            <p
+              key={project.name}
+              className={`[grid-area:1/1] text-[clamp(0.8rem,1.5vw,1rem)] text-neutral-600 dark:text-neutral-400 ${i === active ? '' : 'invisible'}`}
+            >
+              <span className="font-display text-[clamp(1.2rem,2.2vw,1.5rem)] text-neutral-900 italic dark:text-neutral-100">
+                {project.name}
+              </span>
+              <br />
+              {project.description}
+              {project.href && (
+                <>
+                  {' '}
+                  <a href={project.href} className="underline underline-offset-4">
+                    Visit
+                  </a>
+                </>
+              )}
+            </p>
+          ))}
+        </div>
       </div>
     </div>
   )

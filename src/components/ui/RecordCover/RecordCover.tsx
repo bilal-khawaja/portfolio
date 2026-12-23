@@ -51,7 +51,7 @@ function RecordCover({ project, index, palette, active = false }: RecordCoverPro
       </div>
 
       {project.href && active ? (
-        <a href={project.href} className="record__link" aria-label={`Open ${project.name}`}>
+        <a href={project.href} target="_blank" rel="noopener noreferrer" className="record__link" aria-label={`Open ${project.name}`}>
           {sleeve}
         </a>
       ) : (

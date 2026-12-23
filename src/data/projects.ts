@@ -19,6 +19,7 @@ export const projects: Project[] = [
   },
   {
     name: 'SellerMath',
+    href: 'https://seller-math.com/',
     cover: '/covers/sellermath.jpg',
     description:
       'Team planning and time tracking web app with drag-and-drop task scheduling, cost centers, role-based access and time evaluation. Built with React, Django and GraphQL.',
@@ -26,6 +27,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Moodflik',
+    href: 'https://moodflik.com/',
     cover: '/covers/moodflik.jpg',
     coverInk: '#111',
     description:

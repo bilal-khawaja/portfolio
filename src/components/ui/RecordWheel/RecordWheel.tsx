@@ -294,7 +294,7 @@ function RecordWheel({ projects }: RecordWheelProps) {
           {projects.map((project, i) => (
             <p
               key={project.name}
-              className={`[grid-area:1/1] text-[clamp(0.8rem,1.5vw,1rem)] text-neutral-600 dark:text-neutral-400 ${i === active ? '' : 'invisible'}`}
+              className={`[grid-area:1/1] text-balance text-[clamp(0.8rem,1.5vw,1rem)] text-neutral-600 dark:text-neutral-400 ${i === active ? '' : 'invisible'}`}
             >
               <span className="font-display text-[clamp(1.2rem,2.2vw,1.5rem)] text-neutral-900 italic dark:text-neutral-100">
                 {project.name}
@@ -304,7 +304,7 @@ function RecordWheel({ projects }: RecordWheelProps) {
               {project.href && (
                 <>
                   {' '}
-                  <a href={project.href} className="underline underline-offset-4">
+                  <a href={project.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                     Visit
                   </a>
                 </>
